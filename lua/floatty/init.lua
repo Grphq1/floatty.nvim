@@ -134,6 +134,8 @@ local function toggle(config, opts)
     local buf_ready = valid_buf(term.buf)
     if not buf_ready then
         term.buf = create_buf(config)
+        vim.keymap.set('t', '<Esc>', '<Esc>', { noremap = true, buffer = term.buf })
+        vim.keymap.set('t', '<Esc><Esc>', [[<C-\><C-n>]], { noremap = true, buffer = term.buf })
         if config.on_open then
             config.on_open(config, term.buf)
         end
